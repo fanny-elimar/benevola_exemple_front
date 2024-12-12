@@ -1,0 +1,18 @@
+
+
+.lco-warning {
+    color: lightpink;
+    background-color: crimson;
+    padding: 3px;
+    padding-left: 5px;
+    padding-right: 5px;
+    border: 0px solid ;
+    border-radius: 5px;
+}
+
+.active {
+    background-color: cornsilk;
+    color:brown;
+    border: 0;
+}
+

@@ -1,0 +1,34 @@
+@if (currentUser) {
+    <div class="container">
+      <header class="jumbotron">
+        <h3>
+          <strong>{{ currentUser.fname | titlecase }}  {{ currentUser.lname | titlecase}}</strong>
+        </h3>
+      </header>
+      <p>
+        <strong>Email:</strong>
+        {{ currentUser.email }}
+      </p>
+      <p>
+        <strong>Téléphone:</strong>
+        {{ currentUser.phone }}
+      </p>
+      <a class="btn btn-sm btn-lco-primary me-3" routerLink="/profile/update">
+        Modifier
+      </a>
+      <h6>Inscription(s) : </h6>
+      <div *ngFor="let inscription of inscriptions; let i = index">
+        <ul>
+          <li>
+            {{ inscription['jour'] | titlecase }} {{ inscription['horaire'] }} - <span class="fst-italic">{{ inscription['categorie'] }}</span>            
+          </li>
+        </ul>
+        
+      </div>
+      
+    </div>
+    
+
+    } @else {
+    <p>Please login.</p>
+    }

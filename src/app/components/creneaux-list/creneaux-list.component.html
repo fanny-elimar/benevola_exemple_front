@@ -1,0 +1,88 @@
+<div class="list row">
+    <div class="col-md-6">
+      <h4>Liste des créneaux</h4>
+      <ul class="list-group">
+        @if (isLoggedIn) {
+          @if (hasAdminOrGestionnaireRole) {
+            <p class="fst-italic"> Cliquez sur un créneau pour voir le détail </p>
+            <li
+          class="list-group-item"
+          *ngFor="let creneau of creneaux; let i = index"
+          [class.active]="i == currentIndex"
+          
+          (click)="setActiveCreneau(creneau, i)"
+        >
+        <div><h6>
+          {{ creneau.jour | titlecase }}   {{ creneau.horaire }}</h6>
+        </div> 
+        <div class="d-flex justify-content-between">
+          {{ creneau.categorie | titlecase }}
+          @if (creneau.nb_de_places_restantes === 0) {
+            <p class="lco-warning">Complet</p>}
+        </div>
+      </li>
+          
+          } @else {
+            <li
+              class="list-group-item"
+              *ngFor="let creneau of creneaux; let i = index"
+            >        <div><h6>
+              {{ creneau.jour | titlecase }}   {{ creneau.horaire }}</h6>
+            </div> 
+            <div class="d-flex justify-content-between">
+              {{ creneau.categorie | titlecase }}
+              @if (creneau.isInscribed) {
+                <button class="btn btn-sm btn-lco-warning" (click)="removeInscription(loggedInUser.id, creneau.id)">Se désinscrire</button>
+                } @else {
+                  @if (creneau.nb_de_places_restantes === 0) {
+                    <p class="lco-warning">Complet</p>
+                  } @else {
+                    <button class="btn btn-sm btn-lco-primary" (click)="saveInscription(creneau.id)">S'inscrire</button>
+                  }
+                }
+            </div>
+            
+              </li>
+          }
+        } @else {
+          <li
+          class="list-group-item"
+          *ngFor="let creneau of creneaux; let i = index"
+        >
+        <div><h6>
+          {{ creneau.jour | titlecase }}   {{ creneau.horaire }}</h6>
+        </div> 
+        <div class="d-flex justify-content-between">
+          {{ creneau.categorie | titlecase }}
+          @if (creneau.nb_de_places_restantes === 0) {
+            <p class="lco-warning">Complet</p>}
+        </div>
+        </li>
+        }
+      </ul>
+      <div class="mb-3">
+      @if (isLoggedIn) {
+        @if (hasAdminRole) {
+      <button class="m-3 btn btn-sm btn-lco-warning" (click)="removeAllCreneaux()">
+        Tout supprimer
+      </button>
+        }
+      }
+      @if (isLoggedIn) {
+        @if (hasAdminRole) {
+      <a routerLink="add" class="m-3 btn btn-sm btn-lco-primary">
+        Ajouter un créneau
+      </a>
+        }
+      }
+    </div>
+    </div>
+    @if (isLoggedIn && hasAdminOrGestionnaireRole) {
+      <div class="col-md-6">
+        <app-creneau-details
+          [viewMode]="true"
+          [currentCreneau]="currentCreneau"
+        ></app-creneau-details>
+      </div>
+    }
+  </div>

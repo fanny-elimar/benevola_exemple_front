@@ -1,0 +1,158 @@
+import { Component, Input, OnInit } from '@angular/core';
+import { Creneaux } from '../../models/creneaux.model';
+import { CreneauService } from '../../services/creneau.service';
+import { StorageService } from '../../services/storage.service';
+import { User } from '../../models/user.model';
+import { __core_private_testing_placeholder__ } from '@angular/core/testing';
+import { Observable } from 'rxjs';
+import { map, catchError } from 'rxjs/operators';
+import { of } from 'rxjs';  // Import de 'of' pour renvoyer une valeur par défaut en cas d'erreur
+import { forkJoin } from 'rxjs';
+
+
+@Component({
+  selector: 'app-creneaux-list',
+  templateUrl: './creneaux-list.component.html',
+  styleUrl: './creneaux-list.component.css'
+})
+export class CreneauxListComponent implements OnInit{
+
+  creneaux : Creneaux[] = [];
+  creneau: Creneaux = {};
+  currentCreneau: Creneaux = {};
+  currentIndex = -1;
+  horaire = '';
+  jour = '';
+  categorie = '';
+  isLoggedIn = false;
+  hasAdminOrGestionnaireRole = false;
+  hasAdminRole = false;
+  loggedInUser: User = {}
+ // inscriptions = this.getInscriptionsByUser(this.storageService.getUser().id);
+  isLoggedInUserSignedUp2 = false;
+  count = 0
+  inscriptionExists = false;
+  
+
+  
+  constructor(private creneauService: CreneauService, private storageService: StorageService) { }
+
+  ngOnInit(): void {
+   // this.retrieveCreneauxWithUserStatus();
+   
+    this.isLoggedIn = this.storageService.isLoggedIn();
+    this.hasAdminOrGestionnaireRole = this.storageService.hasGestionnaireOrAdminRole();
+    this.hasAdminRole = this.storageService.hasAdminRole();
+    this.loggedInUser = this.storageService.getUser();
+    if (this.isLoggedIn) {
+      if (this.hasAdminOrGestionnaireRole) {
+        this.retrieveCreneaux()
+        console.log('admin creneaux') 
+        console.log('creneaux : ', this.creneaux)
+      } else {
+        this.retrieveCreneauxWithUserStatus()
+      }
+    } else {
+      this.retrieveCreneaux()
+    }
+  }
+
+retrieveCreneauxWithUserStatus() : void {
+  this.creneauService.getCreneauxWithUserStatus()
+    .subscribe({
+      next: (data) => {
+        this.creneaux = data;
+        console.log(data)
+      },
+      error: (e) =>console.error(e)
+      })
+    }
+
+
+  retrieveCreneaux(): void {
+    this.creneauService.getAll()
+      .subscribe({
+        next: (data) =>{
+          this.creneaux = data;
+          console.log(this.creneaux)
+        },
+        error: (e) =>console.error(e)
+      });
+  }
+
+
+  refreshList():void {
+    this.retrieveCreneaux();
+    this.currentCreneau = {};
+    this.currentIndex = -1;
+  }
+
+  setActiveCreneau(creneau: Creneaux, index: number): void {
+    this.currentCreneau = creneau;
+    this.currentIndex = index;
+  }
+
+  removeAllCreneaux(): void {
+    const confirmation = window.confirm('Êtes-vous sûr de vouloir supprimer tous les créneaux ?');
+    if (confirmation) {
+          this.creneauService.deleteAll()
+      .subscribe({
+        next: (res) => {
+          console.log(res);
+          this.refreshList();
+        },
+        error: (e) => console.error(e)
+      });
+    } else {
+      console.log('Erreur lors de la suppression.')
+    }
+
+  }
+
+
+
+  saveInscription(creneauId: any): void {
+    const data = {
+      userId: this.storageService.getUser().id,
+      creneauId
+    }
+    console.log(data);
+  
+    this.creneauService.signUpAtCreneau(data)
+      .subscribe({
+        next: (res) => {
+          console.log(res);
+          this.retrieveCreneauxWithUserStatus()
+        },
+        error: (e) => console.error(e)
+      });
+
+      
+  }
+
+  removeInscription(userId: any, creneauId: any): void {
+      userId: this.storageService.getUser().id,
+      creneauId
+  
+    this.creneauService.removeSignUpAtCreneau(userId, creneauId)
+      .subscribe({
+        next: (res) => {
+          console.log(res);
+          this.retrieveCreneauxWithUserStatus()
+        },
+        error: (e) => console.error(e)
+      });
+  }
+
+
+  getUsersByCreneau(creneauId:any) : any {
+    this.creneauService.get(creneauId)
+      .subscribe({
+        next: (data) => {
+          this.creneau.users = data.users;
+          console.log(this.creneau.users);
+        },
+        error: (e) => console.error(e)
+      })
+  }
+}

@@ -1,7 +1,31 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
+import { CreneauxListComponent } from './components/creneaux-list/creneaux-list.component';
+import { CreneauDetailsComponent } from './components/creneau-details/creneau-details.component';
+import { CreneauAddComponent } from './components/creneau-add/creneau-add.component';
+import { ProfileComponent } from './components/profile/profile.component';
+import { RegisterComponent } from './components/register/register.component';
+import { LoginComponent } from './components/login/login.component';
+import { UserComponent } from './components/user/user.component';
+import { UserDetailsComponent } from './components/user-details/user-details.component';
+import { ResetPasswordComponent } from './components/reset-password/reset-password.component';
+import { ForgotPasswordComponent } from './components/forgot-password/forgot-password.component';
 
-const routes: Routes = [];
+const routes: Routes = [
+  { path: '', redirectTo: 'creneaux', pathMatch: 'full' },
+  { path: 'creneaux', component: CreneauxListComponent },
+  { path: 'creneau/:id', component: CreneauDetailsComponent },
+  { path: 'creneaux/add', component: CreneauAddComponent },
+  { path: 'profile', component: ProfileComponent },
+  { path: 'register', component: RegisterComponent },
+  { path: 'login', component: LoginComponent },
+  { path: 'users', component: UserComponent },
+  { path: 'user/:id', component: UserDetailsComponent },
+  { path: 'profile/update', component: UserDetailsComponent },
+  { path: 'reset-password/:token', component: ResetPasswordComponent },
+  { path: 'forgot-password', component: ForgotPasswordComponent },
+]
+
 
 @NgModule({
   imports: [RouterModule.forRoot(routes)],

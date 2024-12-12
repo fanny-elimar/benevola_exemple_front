@@ -1,4 +1,7 @@
 import { Component } from '@angular/core';
+import { AuthService } from './services/auth.service';
+import { StorageService } from './services/storage.service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-root',
@@ -7,4 +10,48 @@ import { Component } from '@angular/core';
 })
 export class AppComponent {
   title = 'angular';
+
+  private roles: string[] = [];
+  isLoggedIn = false;
+  email?: string;
+  fname?: string;
+  lname?: string;
+  hasAdminRole = false;
+  hasGestionnaireRole = false;
+  hasGestionnaireOrAdminRole = false;
+
+  constructor(private storageService: StorageService, private authService: AuthService, private router: Router) { }
+
+  ngOnInit(): void {
+    this.authService.isLoggedIn$.subscribe((isLoggedIn) => {
+      this.isLoggedIn = isLoggedIn; // Mettre à jour l'état de connexion
+      this.hasAdminRole = this.storageService.hasAdminRole();
+    this.hasGestionnaireRole = this.storageService.hasGestionnaireRole();
+    this.hasGestionnaireOrAdminRole = this.storageService.hasGestionnaireOrAdminRole();
+    });
+    //this.isLoggedIn = this.storageService.isLoggedIn();
+    
+
+    if (this.isLoggedIn) {
+      const user = this.storageService.getUser();
+      this.roles = user.roles;
+      this.email = user.email;
+      this.fname = user.fname;
+      this.lname = user.lname;
+    }
+  }
+
+  logout(): void {
+    this.authService.logout().subscribe({
+      next: res => {
+        console.log(res);
+        this.storageService.clean();
+        this.authService.setLoginStatus(false);
+        this.router.navigate(['/']);
+      },
+      error: e => {
+        console.log(e);
+      }
+    })
+  }
 }

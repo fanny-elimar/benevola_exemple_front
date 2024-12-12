@@ -1,0 +1,39 @@
+@if (isLoggedIn && hasAdminRole) {
+<div class="list row">
+    <div class="col-md-6">
+      <h4>Liste des utilisateurs</h4>
+      <ul class="list-group">
+        <li
+          class="list-group-item"
+          *ngFor="let user of users; let i = index"
+          [class.active]="i == currentIndex"
+          (click)="setActiveUser(user, i)"
+        >
+          {{ user.fname }} - {{ user.lname }} 
+        </li>
+      </ul>
+    </div>
+    @if (!isActiveUserEmpty) {
+      <div class="col-md-6">
+        <div class="container">
+          <header class="jumbotron">
+            <h3>
+              Gestion des utilisateurs :</h3></header>
+      <app-user-details
+        [viewMode]="true"
+        [activeUser]="activeUser"
+      ></app-user-details>
+      </div>
+      </div>
+    } @else {
+      <div class="col-md-6">
+        <p>Sélectionnez un utilisateur</p>
+      </div>
+    }
+  </div>
+} @else {
+  <div>
+    <p>Vous n'avez pas les droits pour accéder à cette page.</p>
+      <a href="/" class="nav-link">Retour à l'accueil</a>
+  </div>
+}

@@ -1,0 +1,68 @@
+  <div *ngIf="user['id']" class="edit-form">
+    <h4>Profile</h4>
+    <form>
+      <div class="form-group">
+          <label for="fname">Prénom</label>
+          <input
+            type="text"
+            class="form-control"
+            id="fname"
+            required
+            [(ngModel)]="user.fname"
+            name="fname"
+          />
+        </div>
+  
+        <div class="form-group">
+          <label for="lname">Nom</label>
+          <input
+            class="form-control"
+            id="lname"
+            required
+            [(ngModel)]="user.lname"
+            name="lname"
+          />
+        </div>
+  
+        <div class="form-group">
+            <label for="email">Email</label>
+            <input
+              class="form-control"
+              id="categemailorie"
+              required
+              [(ngModel)]="user.email"
+              name="email"
+            />
+          </div>
+  
+          <div class="form-group">
+            <label for="phone">Téléphone</label>
+            <input
+              class="form-control"
+              id="phone"
+              required
+              [(ngModel)]="user.phone"
+              name="phone"
+            />
+          </div>
+    </form>
+    <button
+      type="submit"
+      class="btn  btn-lco-primary btn-sm me-3 mt-3"
+      (click)="updateUser()"
+    >
+      Modifier
+    </button>
+  
+    @if (message) {
+      <p class="alert alert-success">{{ message }}</p>
+    }
+  </div>
+  
+  <div *ngIf="!user['id']">
+    <br />
+    <p>Cet utilisateur n'existe pas...</p>
+  </div>
+
+
+    
