@@ -8,6 +8,8 @@ import { Observable } from 'rxjs';
 import { map, catchError } from 'rxjs/operators';
 import { of } from 'rxjs';  // Import de 'of' pour renvoyer une valeur par défaut en cas d'erreur
 import { forkJoin } from 'rxjs';
+import { UserService } from '../../services/user.service';
+import { NgForm } from '@angular/forms';
 
 
 @Component({
@@ -32,25 +34,34 @@ export class CreneauxListComponent implements OnInit{
   isLoggedInUserSignedUp2 = false;
   count = 0
   inscriptionExists = false;
+  isGateauFormVisible: boolean = false;
+  isGestionGateauVisible: boolean = false;
+  gateau = 0
+  users?: User[];
+  message = '';
+  updateFailed = false;
+  updateSuccessful = false;
   
 
   
-  constructor(private creneauService: CreneauService, private storageService: StorageService) { }
+  constructor(private creneauService: CreneauService, private storageService: StorageService, private userService: UserService) { }
 
   ngOnInit(): void {
    // this.retrieveCreneauxWithUserStatus();
-   
+
     this.isLoggedIn = this.storageService.isLoggedIn();
     this.hasAdminOrGestionnaireRole = this.storageService.hasGestionnaireOrAdminRole();
     this.hasAdminRole = this.storageService.hasAdminRole();
     this.loggedInUser = this.storageService.getUser();
     if (this.isLoggedIn) {
       if (this.hasAdminOrGestionnaireRole) {
+        this.retrieveGateaux();
         this.retrieveCreneaux()
         console.log('admin creneaux') 
         console.log('creneaux : ', this.creneaux)
       } else {
-        this.retrieveCreneauxWithUserStatus()
+        this.retrieveCreneauxWithUserStatus();
+        this.getGateau();
       }
     } else {
       this.retrieveCreneaux()
@@ -154,5 +165,65 @@ retrieveCreneauxWithUserStatus() : void {
         },
         error: (e) => console.error(e)
       })
+  }
+
+  updateGateau(form: NgForm): void {
+    if (form.valid) {
+      this.userService.update(this.loggedInUser)
+        .subscribe({
+          next: (res) => {
+            console.log(res);
+            this.getGateau();
+            this.isGateauFormVisible = false;
+            this.updateSuccessful = true;
+            this.updateFailed = false;
+          },
+          error: err => {
+            this.message = err.error.message;
+            this.updateFailed = true;
+          }
+        });
+    } else {
+      // Tu peux aussi afficher un message d'erreur si le formulaire est invalide
+      console.log('Form is invalid');
+    }
+  }
+
+  getGateau(): void {
+    this.userService.get(this.loggedInUser.id)
+      .subscribe({
+        next: (data) => {
+          console.log(data.gateau);
+          if (data.gateau) {
+            if(data.gateau >= 1) {
+            this.gateau = data.gateau;
+            } else {
+              this.gateau = 0
+            }
+          } else {
+            this.gateau = 0
+          }
+        },
+        error: (e) => console.error(e)
+      });
+  }
+
+  toggleGateauForm(): void {
+    this.isGateauFormVisible = !this.isGateauFormVisible;
+  }
+
+  toggleGestionGateau(): void {
+    this.isGestionGateauVisible = !this.isGestionGateauVisible;
+  }
+
+  retrieveGateaux(): void {
+    this.userService.getAll()
+      .subscribe({
+        next: (data) =>{
+          this.users = data;
+          console.log(data);
+        },
+        error: (e) =>console.error(e)
+      });
   }
 }

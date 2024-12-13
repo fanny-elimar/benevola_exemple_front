@@ -3,6 +3,7 @@ import { User } from '../../models/user.model';
 import { AuthService } from '../../services/auth.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { UserService } from '../../services/user.service';
+import { StorageService } from '../../services/storage.service';
 
 @Component({
   selector: 'app-user-details',
@@ -28,16 +29,18 @@ user: User = {
     phone:'',
     roles: []
   };
-
+  hasAdminRole = false;
   urlId = '';
-
+  isSuccessful = false;
+  updateFailed = false;
   message = '';
 
   constructor(
     private authService: AuthService,
     private route: ActivatedRoute,
     private userService: UserService,
-    private router: Router) { }
+    private router: Router,
+  private storageService: StorageService) { }
 
     ngOnInit(): void {
       if (!this.viewMode) {
@@ -50,6 +53,7 @@ user: User = {
       
         this.userId = this.route.snapshot.paramMap.get('id'); 
         
+    this.hasAdminRole = this.storageService.hasAdminRole();
       this.user;
     }
   
@@ -64,17 +68,26 @@ user: User = {
         });
     }
 
-    updateUser(): void {
+    updateUser(profileForm:any): void {
       this.message = '';
-  
-      this.userService.update(this.user)
+  if (profileForm.valid) {
+    this.userService.update(this.user)
         .subscribe({
           next: (res) => {
             console.log(res);
+            this.isSuccessful = true;
+            this.updateFailed = false;
             this.message = 'Le profile a été mis à jour. Vous allez être redirigé vers votre profile...';
             setTimeout(() => {this.router.navigate(['/profile'])},2000);
           },
-          error: (e) => console.error(e)
+          error: err => {
+            this.message = err.error.message;
+            this.updateFailed = true;
+          }
         });
+  } else {
+    console.log('le formulaire n\'est pas valide')
+  }
+      
     }
   }

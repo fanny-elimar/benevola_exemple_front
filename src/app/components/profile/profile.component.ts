@@ -31,8 +31,10 @@ currentUser: User = {
 
   ngOnInit(): void {
     this.currentUser = this.storageService.getUser();
+    if (this.currentUser.id) {
     this.loadUserProfile();
     this.getInscriptions(this.currentUser.id);
+    }
   }
 
 loadUserProfile(): void {

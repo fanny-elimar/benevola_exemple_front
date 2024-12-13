@@ -36,4 +36,8 @@ export class UserService {
     return this.http.delete(baseUrl);
   }*/
 
+    updateGateau(data: any): Observable<any> {
+      return this.http.put(`${baseUrl}/auth/profile`, data);
+    }
+
 }

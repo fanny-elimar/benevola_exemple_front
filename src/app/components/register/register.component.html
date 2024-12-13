@@ -1,5 +1,9 @@
-<div class="col-md-12">
-    <div class="card card-container">
+@if (isLoggedIn) {
+  <p>Vous êtes déjà connecté.</p>
+  <a href="/" class="btn  btn-lco-primary btn-sm mt-3">Retour à l'accueil</a>
+} @else {
+  <div class="col-md-12">
+    <div class="">
       <!--<img
         id="profile-img"
         src="//ssl.gstatic.com/accounts/ui/avatar_2x.png"
@@ -71,13 +75,15 @@
           <div class="form-group">
             <label for="phone">Numéro de téléphone</label>
             <input
-              type="text"
+              type="phone"
               class="form-control"
               name="phone"
               [(ngModel)]="form.phone"
               required
+              pattern="^\+?[0-9]{10,15}$"
               minlength="10"
               maxlength="10"
+              placeholder="veuillez entrer les 10 chiffres de votre numéro de téléphone..."
               [ngModelOptions]="{ updateOn: 'blur' }"
               #phone="ngModel"
               [ngClass]="{ 'is-invalid': f.submitted && phone.errors }"
@@ -87,13 +93,11 @@
             <div class="invalid-feedback">
               @if (phone.errors['required']) {
               <div>Le numéro de téléphone est obligatoire</div>
-              }
-              @if (phone.errors['minlength']) {
+              } @else if (phone.errors['minlength']) {
               <div>Ce champ doit contenir 10 caractères</div>
+              } @else if (phone.errors['pattern']) {
+                <div>Le numéro de téléphone doit contenir exactement 10 chiffres.</div>
               }
-              <div *ngIf="phone.errors?.['invalidPhone']" class="invalid-feedback">
-                Le numéro de téléphone doit contenir exactement 10 chiffres.
-              </div>
             </div>
             }
           </div>
@@ -145,17 +149,18 @@
           }
         </div>
         <div class="form-group">
-          <button class="btn btn-primary btn-block">Sign Up</button>
+          <button class="btn btn-lco-primary btn-block mt-3">Créer le compte</button>
         </div>
   
         @if (f.submitted && isSignUpFailed) {
         <div class="alert alert-warning">
-          Signup failed!<br />{{ errorMessage }}
+          Echec ! <br />{{ errorMessage }}
         </div>
         }
       </form>
       } @else {
-      <div class="alert alert-success">Your registration is successful!</div>
+      <div class="alert alert-success">Votre compte a été créé.</div>
       }
     </div>
   </div>
+}

@@ -1,3 +1,4 @@
+@if (isLoggedIn && hasAdminRole) {
 <div>
     <div class="submit-form">
       <div *ngIf="!submitted">
@@ -56,3 +57,7 @@
       </div>
     </div>
   </div>
+} @else {
+  <p>Vous n'avez pas les droits pour accéder à cette page.</p>
+    <a href="/" class="btn  btn-lco-primary btn-sm mt-3">Retour à l'accueil</a>
+}

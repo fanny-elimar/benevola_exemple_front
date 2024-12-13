@@ -1,5 +1,10 @@
 .btn-lco-primary {
     background-color: cornsilk;
+    border: solid 1px rgb(220, 205, 145);
+}
+
+.btn-lco-primary:hover {
+    background-color: rgb(220, 205, 145);
 }
 
 .btn-lco-warning {

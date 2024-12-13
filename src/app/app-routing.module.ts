@@ -20,10 +20,10 @@ const routes: Routes = [
   { path: 'register', component: RegisterComponent },
   { path: 'login', component: LoginComponent },
   { path: 'users', component: UserComponent },
-  { path: 'user/:id', component: UserDetailsComponent },
   { path: 'profile/update', component: UserDetailsComponent },
   { path: 'reset-password/:token', component: ResetPasswordComponent },
   { path: 'forgot-password', component: ForgotPasswordComponent },
+  { path: '**', redirectTo: 'creneaux', pathMatch: 'full' }
 ]
 
 

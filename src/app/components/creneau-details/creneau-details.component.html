@@ -42,6 +42,7 @@
 
   
   <ng-template #editable>
+    @if (isLoggedIn && hasAdminRole) {
     <div *ngIf="isLoading" class="loading-message">
       <p>Chargement...</p> <!-- Vous pouvez aussi ajouter un indicateur de chargement ici -->
     </div>
@@ -113,10 +114,15 @@
     <div *ngIf="!currentCreneau['id']">
       <br />
       <p>Ce créneau n'existe pas...</p>
+      <a href="/" class="btn  btn-lco-primary btn-sm mt-3">Retour à la liste des créneaux</a>
     </div>
   </div>
+} @else {
+  <p>Vous n'avez pas les droits pour accéder à cette page.</p>
+      <a href="/" class="btn  btn-lco-primary btn-sm mt-3">Retour à l'accueil</a>
+}
   </ng-template>
 } @else {
     <p>Vous n'avez pas les droits pour accéder à cette page.</p>
-      <a href="/" class="nav-link">Retour à l'accueil</a>
+      <a href="/" class="btn  btn-lco-primary btn-sm mt-3">Retour à l'accueil</a>
 }

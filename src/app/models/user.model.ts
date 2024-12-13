@@ -5,5 +5,6 @@ export class User {
     email?: string;
     password?: string;
     phone?: string;
+    gateau?: number;
     roles?: [];
 }

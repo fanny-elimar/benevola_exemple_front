@@ -1,6 +1,10 @@
   <div *ngIf="user['id']" class="edit-form">
     <h4>Profile</h4>
-    <form>
+    <form 
+      #profileForm="ngForm" 
+      (ngSubmit)="profileForm.form.valid && updateUser(profileForm)"
+      novalidate
+      >
       <div class="form-group">
           <label for="fname">Prénom</label>
           <input
@@ -10,7 +14,11 @@
             required
             [(ngModel)]="user.fname"
             name="fname"
-          />
+            #fname="ngModel"/>
+            <div *ngIf="fname.invalid && fname.touched">
+              <small *ngIf="fname.errors?.['required']" class="text-danger">Le prénom est requis.</small>
+            </div>
+          
         </div>
   
         <div class="form-group">
@@ -21,18 +29,30 @@
             required
             [(ngModel)]="user.lname"
             name="lname"
+            #lname="ngModel"
           />
+          <div *ngIf="lname.invalid && lname.touched">
+            <small *ngIf="lname.errors?.['required']" class="text-danger">Le nom est requis.</small>
+          </div>
         </div>
   
         <div class="form-group">
             <label for="email">Email</label>
             <input
               class="form-control"
-              id="categemailorie"
+              id="email"
               required
               [(ngModel)]="user.email"
               name="email"
+              type="email"
+              [ngClass]="{ 'is-invalid': profileForm.submitted && email.errors }"
+              email
+              #email="ngModel"
             />
+            <div *ngIf="email.invalid && email.touched">
+              <small *ngIf="email.errors?.['required']" class="text-danger">L'email est requis.</small>
+              <small *ngIf="email.errors?.['email']" class="text-danger">Veuillez entrer un email valide.</small>
+            </div>
           </div>
   
           <div class="form-group">
@@ -43,13 +63,20 @@
               required
               [(ngModel)]="user.phone"
               name="phone"
+              pattern="^[0-9]{10}$" 
+              #phone="ngModel"
             />
+            <div *ngIf="phone.invalid && phone.touched" class="text-danger">
+              <small *ngIf="phone.errors?.['required']">Le téléphone est requis.</small>
+              <small *ngIf="phone.errors?.['pattern']">Le téléphone doit être composé de 10 chiffres.</small>
+            </div>
           </div>
     </form>
     <button
       type="submit"
-      class="btn  btn-lco-primary btn-sm me-3 mt-3"
-      (click)="updateUser()"
+      class="btn  btn-lco-primary btn-sm me-3 mt-3" 
+      [disabled]="profileForm.invalid"
+      (click)="updateUser(profileForm)"
     >
       Modifier
     </button>
@@ -58,11 +85,22 @@
       <p class="alert alert-success">{{ message }}</p>
     }
   </div>
-  
-  <div *ngIf="!user['id']">
-    <br />
-    <p>Cet utilisateur n'existe pas...</p>
+  @if (hasAdminRole) {
+  <div class="">
+    <p>{{activeUser.fname | titlecase}} {{activeUser.lname | titlecase}}</p>
+    <p>{{activeUser.phone}}</p>
+    <p>{{activeUser.email}}</p>
   </div>
+  } @else {
+      <div *ngIf="!user['id']">
+    <br />
+    <p>Vous devez être connecté pour accéder à cette page.</p>
+    <a href="/login" class="btn  btn-lco-primary btn-sm mt-3">Se connecter</a>
+  </div>
+  }
+
+  
+
 
 
     

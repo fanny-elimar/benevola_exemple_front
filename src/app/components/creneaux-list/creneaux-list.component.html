@@ -86,3 +86,62 @@
       </div>
     }
   </div>
+  @if (isLoggedIn) {
+    @if(hasAdminOrGestionnaireRole) {
+      <button class="btn btn-lco-primary btn-sm ms-3" (click)="toggleGestionGateau()">Voir les gateaux</button>
+      @if (isGestionGateauVisible) {
+    <h4>Gestion des gateaux</h4>
+    <li
+              class="list-group-item"
+              *ngFor="let user of users; let i = index"
+            >
+            @if (user.gateau && user.gateau !==0) {
+              {{ user.fname | titlecase}} {{ user.lname | titlecase}} : {{ user.gateau}} gateau(x)
+            }
+          }
+  } @else {
+    <div>
+      <h6>Pouvez-vous amener un ou des gâteaux ?</h6>
+      @if (loggedInUser.gateau && loggedInUser.gateau !=0) {
+        <div class="d-flex align-item-center row">
+          <p class="col-3 align-self-center">Oui, j'amènerai {{ gateau }} gateau(x).</p>
+        </div>
+  
+      } @else {
+        <p class="">Non, je n'amènerai pas de gateau.</p>
+      }
+      <button class="btn btn-lco-primary btn-sm ms-3" (click)="toggleGateauForm()">Modifier</button>
+      @if (isGateauFormVisible) {
+        <form #f="ngForm" (ngSubmit)="updateGateau(f)" novalidate>
+          <div class="form-group">
+            <label for="gateau">Combien de gâteaux souhaitez-vous amener ?</label>
+            <input
+              class="form-control"
+              id="gateau"
+              name="gateau"
+              required
+              type="text"
+              pattern="^\d+$"
+              [(ngModel)]="loggedInUser.gateau"
+              #gateau="ngModel"
+              [ngClass]="{ 'is-invalid': gateau.invalid && gateau.touched }"
+            />
+            <div *ngIf="gateau.invalid && gateau.touched">
+              <small *ngIf="gateau.errors?.['pattern']" class="text-danger">Veuillez entrer un nombre.</small>
+            </div>
+          </div>
+          <button
+            type="submit"
+            class="btn btn-lco-primary btn-sm me-3 mt-3"
+            [disabled]="f.invalid"
+          >
+            Valider
+          </button>
+        </form>
+    
+      }
+      
+    </div>
+  }
+}
+  

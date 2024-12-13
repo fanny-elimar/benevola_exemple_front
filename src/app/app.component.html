@@ -10,11 +10,7 @@
         <li class="nav-item ms-auto me-lg-auto">
           <a routerLink="creneaux" class="nav-link">Voir les créneaux</a>
         </li>
-        @if (isLoggedIn && hasAdminRole) {
-        <li class="nav-item">
-          <a routerLink="users" class="nav-link">Voir les utilisateurs</a>
-        </li>
-      }
+        
         @if (!isLoggedIn) {
           <ul class="navbar-nav ms-auto">
             <li class="nav-item">
@@ -23,20 +19,22 @@
             <li class="nav-item">
               <a href="/login" class="nav-link" routerLink="login">Se connecter</a>
             </li>
-            <li class="nav-item">
-              <a href class="nav-link" (click)="logout()">Se déconnecter</a>
-            </li>
           </ul>
-        } @else {
-          <ul class="navbar-nav ms-auto">
+        } @else if (isLoggedIn) {
+          @if (hasAdminRole) {
             <li class="nav-item">
-              <a href="/profile" class="nav-link" routerLink="profile">Mon compte</a>
+              <a routerLink="users" class="nav-link">Voir les utilisateurs</a>
             </li>
-            <li class="nav-item">
-              <a href class="nav-link" (click)="logout()">Se déconnecter2</a>
-            </li>
-          </ul>
-        }
+          }
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <a href="/profile" class="nav-link" routerLink="profile">Mon compte</a>
+          </li>
+          <li class="nav-item">
+            <a href class="nav-link" (click)="logout()">Se déconnecter</a>
+          </li>
+        </ul>
+      }
       </div>
     </div>
   </nav>

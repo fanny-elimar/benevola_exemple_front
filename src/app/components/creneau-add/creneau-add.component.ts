@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { Creneaux } from '../../models/creneaux.model';
 import { CreneauService } from '../../services/creneau.service';
+import { StorageService } from '../../services/storage.service';
 
 @Component({
   selector: 'app-creneau-add',
@@ -17,10 +18,15 @@ creneau: Creneaux = {
     jour: '',
 };
 submitted = false;
+isLoggedIn = false;
+hasAdminRole = false;
 
-constructor (private creneauService : CreneauService) {}
+constructor (private creneauService : CreneauService, private storageService: StorageService) {}
 
 ngOnInit(): void {
+  this.isLoggedIn = this.storageService.isLoggedIn();
+
+    this.hasAdminRole = this.storageService.hasAdminRole();
 }
 
 saveCreneau(): void {

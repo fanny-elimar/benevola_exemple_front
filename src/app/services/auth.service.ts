@@ -16,7 +16,19 @@ export class AuthService {
   private isLoggedInSubject = new BehaviorSubject<boolean>(false);
   public isLoggedIn$ = this.isLoggedInSubject.asObservable();
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient) {
+    this.loadUser();
+  }
+
+    // Vérifie si un utilisateur est connecté (exemple avec un token dans localStorage)
+    loadUser(): void {
+      const userToken = sessionStorage.getItem('auth-user');
+      if (userToken) {
+        this.isLoggedInSubject.next(true);
+      } else {
+        this.isLoggedInSubject.next(false);
+      }
+    }
 
   login(email: string, password: string): Observable<any> {
     return this.http.post(

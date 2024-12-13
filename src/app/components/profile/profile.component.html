@@ -1,4 +1,4 @@
-@if (currentUser) {
+@if (this.currentUser.id) {
     <div class="container">
       <header class="jumbotron">
         <h3>
@@ -23,12 +23,9 @@
             {{ inscription['jour'] | titlecase }} {{ inscription['horaire'] }} - <span class="fst-italic">{{ inscription['categorie'] }}</span>            
           </li>
         </ul>
-        
       </div>
-      
     </div>
-    
-
     } @else {
-    <p>Please login.</p>
+    <p>Vous devez être connecté pour accéder à cette page.</p>
+    <a href="/login" class="btn  btn-lco-primary btn-sm mt-3">Se connecter</a>
     }
