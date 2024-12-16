@@ -10,6 +10,9 @@ import { UserComponent } from './components/user/user.component';
 import { UserDetailsComponent } from './components/user-details/user-details.component';
 import { ResetPasswordComponent } from './components/reset-password/reset-password.component';
 import { ForgotPasswordComponent } from './components/forgot-password/forgot-password.component';
+import { PrintCreneauxComponent } from './components/print-creneaux/print-creneaux.component';
+import { PrintLayoutComponent } from './components/print-layout/print-layout.component';
+import { PrintCreneauxSansInfoComponent } from './components/print-creneaux-sans-info/print-creneaux-sans-info.component';
 
 const routes: Routes = [
   { path: '', redirectTo: 'creneaux', pathMatch: 'full' },
@@ -23,6 +26,11 @@ const routes: Routes = [
   { path: 'profile/update', component: UserDetailsComponent },
   { path: 'reset-password/:token', component: ResetPasswordComponent },
   { path: 'forgot-password', component: ForgotPasswordComponent },
+  { path: 'print', outlet: 'print', component: PrintLayoutComponent, children: [
+      { path: 'print-creneaux/:creneauxIds', component: PrintCreneauxComponent },
+      { path: 'print-creneaux-sans-info/:creneauxIds', component: PrintCreneauxSansInfoComponent }
+    ]
+  },
   { path: '**', redirectTo: 'creneaux', pathMatch: 'full' }
 ]
 

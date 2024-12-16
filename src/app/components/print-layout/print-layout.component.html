@@ -1,0 +1,13 @@
+<table>
+    <thead><tr><td>
+      <div class="header-space">{{ today | date: 'dd/MM/yyyy HH:mm' }}</div>
+    </td></tr></thead>
+    <tbody><tr><td>
+      <div class="content">
+        <router-outlet></router-outlet>
+      </div>
+    </td></tr></tbody>
+    <tfoot><tr><td>
+      <div class="footer-space">&nbsp;</div>
+    </td></tr></tfoot>
+  </table>

@@ -1,3 +1,5 @@
+
+<div [class.isPrinting]="printService.isPrinting">
 <div>
   <nav class="navbar navbar-expand-lg navbar-light bg-navbar">
     <img src="../assets/logo/LCO complet couleur.png" class="navbar-brand" style="width: 30%;">
@@ -22,7 +24,7 @@
           </ul>
         } @else if (isLoggedIn) {
           @if (hasAdminRole) {
-            <li class="nav-item">
+            <li class="nav-item ms-auto">
               <a routerLink="users" class="nav-link">Voir les utilisateurs</a>
             </li>
           }
@@ -41,5 +43,7 @@
 
   <div class="container mt-3">
     <router-outlet></router-outlet>
+    <router-outlet name="print"></router-outlet>
   </div>
+</div>
 </div>

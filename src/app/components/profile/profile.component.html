@@ -16,7 +16,7 @@
       <a class="btn btn-sm btn-lco-primary me-3" routerLink="/profile/update">
         Modifier
       </a>
-      <h6>Inscription(s) : </h6>
+      <h6 class="mt-3">Inscription(s) : </h6>
       <div *ngFor="let inscription of inscriptions; let i = index">
         <ul>
           <li>
@@ -24,6 +24,9 @@
           </li>
         </ul>
       </div>
+      @if (currentUser.gateau && currentUser.gateau >= 1) {
+        <p>Vous avez proposé d'amener {{ currentUser.gateau }} gateau(x).</p>
+      }
     </div>
     } @else {
     <p>Vous devez être connecté pour accéder à cette page.</p>

@@ -16,6 +16,9 @@ import { UserComponent } from './components/user/user.component';
 import { UserDetailsComponent } from './components/user-details/user-details.component';
 import { ResetPasswordComponent } from './components/reset-password/reset-password.component';
 import { ForgotPasswordComponent } from './components/forgot-password/forgot-password.component';
+import { PrintLayoutComponent } from './components/print-layout/print-layout.component';
+import { PrintCreneauxComponent } from './components/print-creneaux/print-creneaux.component';
+import { PrintCreneauxSansInfoComponent } from './components/print-creneaux-sans-info/print-creneaux-sans-info.component';
 
 @NgModule({
   declarations: [
@@ -29,7 +32,10 @@ import { ForgotPasswordComponent } from './components/forgot-password/forgot-pas
     UserComponent,
     UserDetailsComponent,
     ResetPasswordComponent,
-    ForgotPasswordComponent
+    ForgotPasswordComponent,
+    PrintLayoutComponent,
+    PrintCreneauxComponent,
+    PrintCreneauxSansInfoComponent
   ],
   imports: [
     BrowserModule,

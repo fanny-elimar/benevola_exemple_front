@@ -4,6 +4,7 @@ import { CreneauService } from '../../services/creneau.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { User } from '../../models/user.model';
 import { StorageService } from '../../services/storage.service';
+import { PrintService } from '../../services/print.service';
 
 @Component({
   selector: 'app-creneau-details',
@@ -36,7 +37,8 @@ isLoading = true; // Variable pour vérifier si on attend les données
     private creneauService: CreneauService,
     private route: ActivatedRoute,
     private router: Router,
-    private storageService: StorageService) { }
+    private storageService: StorageService,
+    public printService: PrintService) { }
 
   ngOnInit(): void {
     if (!this.viewMode) {
@@ -54,6 +56,18 @@ isLoading = true; // Variable pour vérifier si on attend les données
     this.getCategories();
     console.log(this.isLoggedIn);
     console.log(this.hasAdminRole);
+  }
+
+  onPrint(creneauId:any) {
+    //const creneauId = ['11', '12'];
+    this.printService
+      .printDocument('print-creneaux', creneauId);
+  }
+
+  onPrintWithoutInfo(creneauId:any) {
+    //const creneauId = ['11', '12'];
+    this.printService
+      .printDocument('print-creneaux-sans-info', creneauId);
   }
 
   getCreneau(id: string): void {

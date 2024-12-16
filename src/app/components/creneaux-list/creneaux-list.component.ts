@@ -36,7 +36,7 @@ export class CreneauxListComponent implements OnInit{
   inscriptionExists = false;
   isGateauFormVisible: boolean = false;
   isGestionGateauVisible: boolean = false;
-  gateau = 0
+  gateau = 0;
   users?: User[];
   message = '';
   updateFailed = false;
@@ -56,7 +56,7 @@ export class CreneauxListComponent implements OnInit{
     if (this.isLoggedIn) {
       if (this.hasAdminOrGestionnaireRole) {
         this.retrieveGateaux();
-        this.retrieveCreneaux()
+        this.retrieveCreneaux();
         console.log('admin creneaux') 
         console.log('creneaux : ', this.creneaux)
       } else {
@@ -66,7 +66,7 @@ export class CreneauxListComponent implements OnInit{
     } else {
       this.retrieveCreneaux()
     }
-  }
+  } 
 
 retrieveCreneauxWithUserStatus() : void {
   this.creneauService.getCreneauxWithUserStatus()

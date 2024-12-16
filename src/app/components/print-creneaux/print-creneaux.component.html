@@ -1,0 +1,23 @@
+<div *ngIf="creneauxDetails.length > 0">
+    <div *ngFor="let creneau of creneauxDetails">
+      <h3>{{ creneau.jour | titlecase }} - {{ creneau.horaire }}</h3>
+      <p>{{ creneau.categorie }}</p>
+      <p>Nombre de places : {{ creneau.nb_de_places }}</p>
+      <div *ngIf="creneau.users && creneau.users.length > 0">
+        <h4>Utilisateurs inscrits :</h4>
+        <ul>
+          <li *ngFor="let user of creneau.users">
+            {{ user['fname'] | titlecase}} {{ user['lname'] | titlecase}} | {{ user['email'] }} | {{ user['phone'] }}
+          </li>
+        </ul>
+      </div>
+      <div *ngIf="creneau.users && creneau.users.length === 0">
+        <p>Aucun utilisateur inscrit à ce créneau.</p>
+      </div>
+      <!-- Ajoute ici d'autres informations du créneau -->
+    </div>
+  </div>
+  
+  <div *ngIf="creneauxDetails.length === 0">
+    <p>Aucun créneau à afficher.</p>
+  </div>

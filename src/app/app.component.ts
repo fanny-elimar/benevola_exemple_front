@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { AuthService } from './services/auth.service';
 import { StorageService } from './services/storage.service';
 import { Router } from '@angular/router';
+import { PrintService } from './services/print.service';
 
 @Component({
   selector: 'app-root',
@@ -20,7 +21,9 @@ export class AppComponent implements OnInit {
   hasGestionnaireRole = false;
   hasGestionnaireOrAdminRole = false;
 
-  constructor(private storageService: StorageService, private authService: AuthService, private router: Router) { }
+  constructor(private storageService: StorageService, private authService: AuthService, private router: Router,
+    public printService: PrintService
+  ) { }
 
   ngOnInit(): void {
     this.authService.isLoggedIn$.subscribe((isLoggedIn) => {

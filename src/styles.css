@@ -10,3 +10,12 @@
 .btn-lco-warning {
     background-color: lightpink;
 }
+
+@media print {
+    .screen {
+        display:none;
+    }
+    .print {
+        display:block;
+    }
+}
