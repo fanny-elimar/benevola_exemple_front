@@ -17,6 +17,10 @@ getAll(): Observable<Creneaux[]> {
   return this.http.get<Creneaux[]>(baseUrl);
 }
 
+getAllWithoutPrivateInfo(): Observable<Creneaux[]> {
+  return this.http.get<Creneaux[]>(`${baseUrl}/confidential`);
+}
+
 get(id: any): Observable<Creneaux> {
   return this.http.get(`${baseUrl}/${id}`);
 }

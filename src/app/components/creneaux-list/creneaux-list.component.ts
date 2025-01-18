@@ -57,14 +57,12 @@ export class CreneauxListComponent implements OnInit{
       if (this.hasAdminOrGestionnaireRole) {
         this.retrieveGateaux();
         this.retrieveCreneaux();
-        console.log('admin creneaux') 
-        console.log('creneaux : ', this.creneaux)
       } else {
         this.retrieveCreneauxWithUserStatus();
         this.getGateau();
       }
     } else {
-      this.retrieveCreneaux()
+      this.retrieveCreneauxWithoutPrivateInfo()
     }
   } 
 
@@ -82,6 +80,17 @@ retrieveCreneauxWithUserStatus() : void {
 
   retrieveCreneaux(): void {
     this.creneauService.getAll()
+      .subscribe({
+        next: (data) =>{
+          this.creneaux = data;
+          console.log(this.creneaux)
+        },
+        error: (e) =>console.error(e)
+      });
+  }
+
+  retrieveCreneauxWithoutPrivateInfo(): void {
+    this.creneauService.getAllWithoutPrivateInfo()
       .subscribe({
         next: (data) =>{
           this.creneaux = data;

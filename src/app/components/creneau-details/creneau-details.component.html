@@ -16,28 +16,33 @@
             <button class="card-btn btn btn-sm btn-lco-primary me-3" (click)="onPrint(currentCreneau.id)">Imprimer (avec données perso.)</button>
             <button class="card-btn btn btn-sm btn-lco-primary me-3" (click)="onPrintWithoutInfo(currentCreneau.id)">Imprimer</button>
           </div>
-        }
-        @if (isLoggedIn && hasAdminRole) {
+          @if (isLoggedIn && hasAdminRole) {
+            <div class="card-body">
+              <a class="card-btn btn btn-sm btn-lco-primary me-3" routerLink="/creneau/{{ currentCreneau.id }}">
+                Modifier
+              </a>
+              <a class="btn btn-sm btn-lco-warning" (click)="deleteCreneau()">
+                Supprimer
+              </a>
+              
+              </div>
+              
+          }
           <div class="card-body">
-            <a class="card-btn btn btn-sm btn-lco-primary me-3" routerLink="/creneau/{{ currentCreneau.id }}">
-              Modifier
-            </a>
-            <a class="btn btn-sm btn-lco-warning" (click)="deleteCreneau()">
-              Supprimer
-            </a>
-            @if (currentCreneau.users && currentCreneau.users.length!==0) {
-              <h5 class="mt-3">Liste des inscrits</h5>
-              <ul class="list-group">
-                <li
-                  class="list-group-item"
-                  *ngFor="let user of currentCreneau.users;"
-                >{{ user['fname'] | titlecase}} {{ user['lname'] | titlecase}} - {{ user['phone'] }} - {{ user['email'] }}
-                </li>
-              </ul>
-            } @else {<p class="fst-italic">Aucun inscrit pour le moment.</p>}
-            </div>
+          @if (currentCreneau.users && currentCreneau.users.length!==0) {
             
+            <h5 class="mt-3">Liste des inscrits</h5>
+            <ul class="list-group">
+              <li
+                class="list-group-item"
+                *ngFor="let user of currentCreneau.users;"
+              >{{ user['fname'] | titlecase}} {{ user['lname'] | titlecase}} - {{ user['phone'] }} - {{ user['email'] }}
+              </li>
+            </ul>
+          } @else {<p class="fst-italic">Aucun inscrit pour le moment.</p>}
+        </div>
         }
+        
       </div>
       
       
