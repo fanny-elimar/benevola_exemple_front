@@ -15,6 +15,7 @@
           <div class="card-body">
             <button class="card-btn btn btn-sm btn-lco-primary me-3" (click)="onPrint(currentCreneau.id)">Imprimer (avec données perso.)</button>
             <button class="card-btn btn btn-sm btn-lco-primary me-3" (click)="onPrintWithoutInfo(currentCreneau.id)">Imprimer</button>
+            <button class="card-btn btn btn-sm btn-lco-primary me-3" (click)="exportToCSV(currentCreneau.users,currentCreneau.jour,currentCreneau.horaire,currentCreneau.categorie)">Exporter les emails</button>
           </div>
           @if (isLoggedIn && hasAdminRole) {
             <div class="card-body">

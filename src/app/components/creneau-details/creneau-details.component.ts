@@ -5,6 +5,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { User } from '../../models/user.model';
 import { StorageService } from '../../services/storage.service';
 import { PrintService } from '../../services/print.service';
+import { ExportService } from '../../services/export.service';
 
 @Component({
   selector: 'app-creneau-details',
@@ -38,7 +39,8 @@ isLoading = true; // Variable pour vérifier si on attend les données
     private route: ActivatedRoute,
     private router: Router,
     private storageService: StorageService,
-    public printService: PrintService) { }
+    public printService: PrintService,
+    private exportService: ExportService ) { }
 
   ngOnInit(): void {
     if (!this.viewMode) {
@@ -68,6 +70,12 @@ isLoading = true; // Variable pour vérifier si on attend les données
     //const creneauId = ['11', '12'];
     this.printService
       .printDocument('print-creneaux-sans-info', creneauId);
+  }
+
+  exportToCSV(creneauUsers:any,creneauJour?: string, creneauHoraire?: string, creneauType?: string) : void {
+    //const creneauId = ['11', '12'];
+    this.exportService
+      .exportUsersToCSV(creneauUsers,creneauJour, creneauHoraire, creneauType);
   }
 
   getCreneau(id: string): void {
