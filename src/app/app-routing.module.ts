@@ -13,10 +13,13 @@ import { ForgotPasswordComponent } from './components/forgot-password/forgot-pas
 import { PrintCreneauxComponent } from './components/print-creneaux/print-creneaux.component';
 import { PrintLayoutComponent } from './components/print-layout/print-layout.component';
 import { PrintCreneauxSansInfoComponent } from './components/print-creneaux-sans-info/print-creneaux-sans-info.component';
+import { NoticeComponent } from './components/notice/notice.component';
 
 const routes: Routes = [
   { path: '', redirectTo: 'creneaux', pathMatch: 'full' },
-  { path: 'creneaux', component: CreneauxListComponent },
+  { path: 'creneaux', component: CreneauxListComponent, children: [
+    { path: '', component: NoticeComponent, outlet: 'notice' },
+  ] },
   { path: 'creneau/:id', component: CreneauDetailsComponent },
   { path: 'creneaux/add', component: CreneauAddComponent },
   { path: 'profile', component: ProfileComponent },

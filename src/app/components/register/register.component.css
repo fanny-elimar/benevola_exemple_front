@@ -1,0 +1,45 @@
+form {
+    margin: 0;
+    padding: 0;
+  }
+  
+  input, textarea {
+    margin: 0;
+    padding: 8px 10px; /* Ajuste le padding à ta convenance */
+    font-size: 16px;
+    box-sizing: border-box;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    height: 40px;
+    line-height: 1.2;
+    display: block;
+    width: 100%;
+  }
+  
+  input::placeholder, textarea::placeholder {
+    font-size: 14px;
+    color: #999;
+    line-height: 1.2;
+    padding-top: 0;
+    text-align: left;
+    vertical-align: top;
+    white-space: wrap;
+  }
+
+  /* Media query pour les petits écrans */
+@media (max-width: 600px) {
+    input, textarea {
+      font-size: 14px; /* Réduit la taille de la police */
+      padding: 8px; /* Réduit le padding */
+    }
+  
+    input::placeholder, textarea::placeholder {
+      font-size: 12px; /* Réduit la taille du texte du placeholder sur petit écran */
+      line-height: 1.4; /* Ajuste l'espacement entre les lignes pour les petits écrans */
+    }
+
+    .input-phone {
+        height: 50px; /* Ajuste la hauteur sur petit écran */
+    }
+  }
+  

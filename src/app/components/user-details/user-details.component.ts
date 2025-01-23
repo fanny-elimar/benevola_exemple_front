@@ -34,6 +34,7 @@ user: User = {
   isSuccessful = false;
   updateFailed = false;
   message = '';
+  errorMessage: string | null = null; // Message d'erreur
 
   constructor(
     private authService: AuthService,
@@ -78,10 +79,12 @@ user: User = {
             this.isSuccessful = true;
             this.updateFailed = false;
             this.message = 'Le profile a été mis à jour. Vous allez être redirigé vers votre profile...';
+            this.errorMessage = null; // Effacer le message d'erreur
             setTimeout(() => {this.router.navigate(['/profile'])},2000);
           },
           error: err => {
-            this.message = err.error.message;
+            this.errorMessage = err.error.message;
+            this.message = ''; // Effacer le message de succès
             this.updateFailed = true;
           }
         });

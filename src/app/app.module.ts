@@ -19,6 +19,7 @@ import { ForgotPasswordComponent } from './components/forgot-password/forgot-pas
 import { PrintLayoutComponent } from './components/print-layout/print-layout.component';
 import { PrintCreneauxComponent } from './components/print-creneaux/print-creneaux.component';
 import { PrintCreneauxSansInfoComponent } from './components/print-creneaux-sans-info/print-creneaux-sans-info.component';
+import { NoticeComponent } from './components/notice/notice.component';
 
 @NgModule({
   declarations: [
@@ -35,7 +36,8 @@ import { PrintCreneauxSansInfoComponent } from './components/print-creneaux-sans
     ForgotPasswordComponent,
     PrintLayoutComponent,
     PrintCreneauxComponent,
-    PrintCreneauxSansInfoComponent
+    PrintCreneauxSansInfoComponent,
+    NoticeComponent
   ],
   imports: [
     BrowserModule,

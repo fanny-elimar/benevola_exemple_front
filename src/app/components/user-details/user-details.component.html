@@ -60,17 +60,16 @@
             <input
               class="form-control"
               id="phone"
-              required
               [(ngModel)]="user.phone"
               name="phone"
               pattern="^[0-9]{10}$" 
               #phone="ngModel"
             />
             <div *ngIf="phone.invalid && phone.touched" class="text-danger">
-              <small *ngIf="phone.errors?.['required']">Le téléphone est requis.</small>
               <small *ngIf="phone.errors?.['pattern']">Le téléphone doit être composé de 10 chiffres.</small>
             </div>
           </div>
+          
     </form>
     <button
       type="submit"
@@ -82,8 +81,11 @@
     </button>
   
     @if (message) {
-      <p class="alert alert-success">{{ message }}</p>
+      <p class="alert alert-success mt-3">{{ message }}</p>
+    } @else if (errorMessage) {
+      <p class="alert alert-danger mt-3">{{ errorMessage }}</p>
     }
+
   </div>
   @if (hasAdminRole) {
   <div class="">

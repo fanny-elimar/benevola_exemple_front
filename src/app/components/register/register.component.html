@@ -73,27 +73,24 @@
           </div>
           
           <div class="form-group">
-            <label for="phone">Numéro de téléphone</label>
+            <label for="phone">Numéro de téléphone portable (optionnel)</label>
             <input
               type="phone"
               class="form-control"
               name="phone"
               [(ngModel)]="form.phone"
-              required
               pattern="^\+?[0-9]{10,15}$"
               minlength="10"
               maxlength="10"
-              placeholder="veuillez entrer les 10 chiffres de votre numéro de téléphone..."
+              placeholder="Entrer les 10 chiffres de votre numéro, en commençant par 06 ou 07..."
               [ngModelOptions]="{ updateOn: 'blur' }"
               #phone="ngModel"
               [ngClass]="{ 'is-invalid': f.submitted && phone.errors }"
               phoneValidator
-            />
+            class="input-phone"/>
             @if (phone.errors && f.submitted) {
             <div class="invalid-feedback">
-              @if (phone.errors['required']) {
-              <div>Le numéro de téléphone est obligatoire</div>
-              } @else if (phone.errors['minlength']) {
+              @if (phone.errors['minlength']) {
               <div>Ce champ doit contenir 10 caractères</div>
               } @else if (phone.errors['pattern']) {
                 <div>Le numéro de téléphone doit contenir exactement 10 chiffres.</div>
@@ -153,13 +150,14 @@
         </div>
   
         @if (f.submitted && isSignUpFailed) {
-        <div class="alert alert-warning">
+        <div class="alert alert-warning mt-3">
           Echec ! <br />{{ errorMessage }}
         </div>
         }
       </form>
       } @else {
       <div class="alert alert-success">Votre compte a été créé.</div>
+      <a class="card-btn btn btn-sm btn-lco-primary me-3" href="/login" routerLink="/login">Se connecter</a>
       }
     </div>
   </div>
