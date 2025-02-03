@@ -13,9 +13,9 @@
         </div>
         @if (isLoggedIn && hasAdminOrGestionnaireRole) {
           <div class="card-body">
-            <button class="card-btn btn btn-sm btn-lco-primary me-3" (click)="onPrint(currentCreneau.id)">Imprimer (avec données perso.)</button>
-            <button class="card-btn btn btn-sm btn-lco-primary me-3" (click)="onPrintWithoutInfo(currentCreneau.id)">Imprimer</button>
-            <button class="card-btn btn btn-sm btn-lco-primary me-3" (click)="exportToCSV(currentCreneau.users,currentCreneau.jour,currentCreneau.horaire,currentCreneau.categorie)">Exporter les emails</button>
+            <button class="card-btn btn btn-sm btn-lco-primary me-3 mb-1" (click)="onPrint(currentCreneau.id)">Imprimer (avec données perso.)</button>
+            <button class="card-btn btn btn-sm btn-lco-primary me-3 mb-1" (click)="onPrintWithoutInfo(currentCreneau.id)">Imprimer</button>
+            <button class="card-btn btn btn-sm btn-lco-primary me-3 mb-1" (click)="exportToCSV(currentCreneau.users,currentCreneau.jour,currentCreneau.horaire,currentCreneau.categorie)">Exporter les emails</button>
           </div>
           @if (isLoggedIn && hasAdminRole) {
             <div class="card-body">
@@ -64,7 +64,7 @@
     <div *ngIf="!isLoading">
     <div *ngIf="currentCreneau['id']" class="edit-form">
       <h4>Creneau</h4>
-      <form>
+      <form #form="ngForm">
         <div class="form-group">
             <label for="Jour">Jour</label>
             <input
@@ -102,18 +102,27 @@
             <div class="form-group">
               <label for="nb_de_places">Nombre de places</label>
               <input
+                type="number"
                 class="form-control"
                 id="nb_de_places"
                 required
+                
+                min="1"
                 [(ngModel)]="currentCreneau.nb_de_places"
                 name="nb_de_places"
               />
+              <div *ngIf="form.controls['nb_de_places']?.invalid && form.controls['nb_de_places']?.touched">
+                <small *ngIf="form.controls['nb_de_places']?.errors?.['required']">Le nombre de places est requis.</small>
+                <small *ngIf="form.controls['nb_de_places']?.errors?.['min']">Le nombre de places doit être supérieur à zéro.</small>
+                <small *ngIf="form.controls['nb_de_places']?.errors?.['pattern']">Le nombre de places doit être un entier valide.</small>
+              </div>
             </div>
       </form>
       <button
         type="submit"
         class="btn  btn-lco-primary btn-sm me-3 mt-3"
         (click)="updateCreneau()"
+        [disabled]="form.invalid"
       >
         Modifier
       </button>

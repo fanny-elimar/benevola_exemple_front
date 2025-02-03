@@ -1,6 +1,6 @@
 @if (isLoggedIn && hasAdminRole) {
 <div>
-    <div class="submit-form">
+    <form #form="ngForm" class="submit-form">
       <div *ngIf="!submitted">
         <div class="form-group">
           <label for="Jour">Jour</label>
@@ -13,7 +13,6 @@
             name="jour"
           />
         </div>
-  
         <div class="form-group">
           <label for="horaire">Horaire</label>
           <input
@@ -24,7 +23,6 @@
             name="horaire"
           />
         </div>
-
         <div class="form-group">
             <label for="categorie">Catégorie</label>
             <input
@@ -35,27 +33,31 @@
               name="categorie"
             />
           </div>
-
           <div class="form-group">
             <label for="nb_de_places">Nombre de places</label>
             <input
+            type="number"
               class="form-control"
               id="nb_de_places"
               required
+              min="1"
               [(ngModel)]="creneau.nb_de_places"
               name="nb_de_places"
             />
+            <div *ngIf="form.controls['nb_de_places']?.invalid && form.controls['nb_de_places']?.touched">
+              <small *ngIf="form.controls['nb_de_places']?.errors?.['required']">Le nombre de places est requis.</small>
+              <small *ngIf="form.controls['nb_de_places']?.errors?.['min']">Le nombre de places doit être supérieur à zéro.</small>
+              <small *ngIf="form.controls['nb_de_places']?.errors?.['pattern']">Le nombre de places doit être un entier valide.</small>
+            </div>
           </div>
-  
-        <button (click)="saveCreneau()" class="btn btn-sm btn-lco-primary mt-3">Valider</button>
+        <button (click)="saveCreneau()" class="btn btn-sm btn-lco-primary mt-3" [disabled]="form.invalid">Valider</button>
       </div>
-  
       <div *ngIf="submitted">
         <h4>Le créneau a été ajouté avec succès.</h4>
         <button class="btn btn-sm btn-lco-primary me-3" (click)="newCreneau()">Ajouter un autre créneau</button>
         <a class="btn btn-sm btn-lco-primary" href="/creneaux">Voir tous les créneaux</a>
       </div>
-    </div>
+    </form>
   </div>
 } @else {
   <p>Vous n'avez pas les droits pour accéder à cette page.</p>

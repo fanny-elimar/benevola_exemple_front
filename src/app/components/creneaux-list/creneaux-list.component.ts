@@ -178,7 +178,8 @@ retrieveCreneauxWithUserStatus() : void {
 
   updateGateau(form: NgForm): void {
     if (form.valid) {
-      this.userService.update(this.loggedInUser)
+      this.gateau = form.value.gateau
+      this.userService.updateGateau(this.loggedInUser)
         .subscribe({
           next: (res) => {
             console.log(res);

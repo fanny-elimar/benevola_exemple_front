@@ -37,7 +37,7 @@ saveCreneau(): void {
     nb_de_places_restantes: this.creneau.nb_de_places,
     jour: this.creneau.jour
   }
-
+console.log(data);
   this.creneauService.create(data)
     .subscribe({
       next: (res) => {
