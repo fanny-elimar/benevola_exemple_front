@@ -2,9 +2,10 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { Creneaux } from '../models/creneaux.model';
+import { environment } from '../../environments/environment';
 
-const baseUrl = 'http://localhost:8080/api/creneau';
-const inscriptionUrl = 'http://localhost:8080/api/inscription'
+const baseUrl = environment.apiUrl +'api/creneau';
+const inscriptionUrl = environment.apiUrl +'api/inscription'
 
 @Injectable({
   providedIn: 'root'
