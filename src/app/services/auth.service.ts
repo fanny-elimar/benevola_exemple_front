@@ -84,15 +84,15 @@ export class AuthService {
   }
 
   getAll(): Observable<User[]> {
-    return this.http.get<User[]>(AUTH_API);
+    return this.http.get<User[]>(AUTH_API,httpOptions);
   }
 
   getUser(id: any): Observable<User> {
-    return this.http.get(`${AUTH_API}${id}`);
+    return this.http.get(`${AUTH_API}${id}`,httpOptions);
   }
 
   getUserByToken(token: any): Observable<User> {
-    return this.http.get(`${AUTH_API}reset/${token}`);
+    return this.http.get(`${AUTH_API}reset/${token}`,httpOptions);
   }
 
 }
