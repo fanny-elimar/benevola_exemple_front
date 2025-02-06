@@ -1,10 +1,14 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { User } from '../models/user.model';
 import { environment } from '../../environments/environment';
 
-const baseUrl = environment.apiUrl +'api'
+const baseUrl = environment.apiUrl +'api';
+const httpOptions = {
+  headers: new HttpHeaders({ 'Content-Type': 'application/json' }),
+  withCredentials: true
+};
 
 @Injectable({
   providedIn: 'root'
@@ -14,11 +18,11 @@ export class UserService {
   constructor(private http: HttpClient) { }
 
   getAll(): Observable<User[]> {
-    return this.http.get<User[]>(`${baseUrl}/auth`);
+    return this.http.get<User[]>(`${baseUrl}/auth`, httpOptions);
   }
   
   get(id: any): Observable<User> {
-    return this.http.get(`${baseUrl}/auth/${id}`);
+    return this.http.get(`${baseUrl}/auth/${id}`, httpOptions);
   }
   /*
   create(data: any): Observable<any> {
@@ -26,7 +30,7 @@ export class UserService {
   }
   
   */update(data: any): Observable<any> {
-    return this.http.put(`${baseUrl}/auth/profile`, data);
+    return this.http.put(`${baseUrl}/auth/profile`, data, httpOptions);
   }/*
   
   delete(id: any): Observable<any> {
@@ -42,6 +46,6 @@ export class UserService {
     }
 */
 updateGateau(data: any): Observable<any> {
-  return this.http.put(`${baseUrl}/auth/gateau`, data);
+  return this.http.put(`${baseUrl}/auth/gateau`, data, httpOptions);
 }
 }
