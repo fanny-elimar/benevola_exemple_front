@@ -24,6 +24,7 @@
           "builder": "@angular-devkit/build-angular:application",
           "options": {
             "outputPath": "dist/angular",
+            "baseHref": "/lco-benevole-front/",
             "index": "src/index.html",
             "browser": "src/main.ts",
             "polyfills": [
