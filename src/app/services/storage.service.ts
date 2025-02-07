@@ -13,6 +13,9 @@ export class StorageService {
 
   clean(): void {
     window.sessionStorage.clear();
+    window.localStorage.removeItem('authToken');
+    window.sessionStorage.removeItem(USER_KEY);
+    
   }
 
   public saveUser(user: any):void {

@@ -45,12 +45,13 @@ export class AppComponent implements OnInit {
   }
 
   logout(): void {
+    this.storageService.clean();
+    this.authService.setLoginStatus(false);
+    this.router.navigate(['/']);
     this.authService.logout().subscribe({
       next: res => {
         console.log(res);
-        this.storageService.clean();
-        this.authService.setLoginStatus(false);
-        this.router.navigate(['/']);
+
       },
       error: e => {
         console.log(e);
