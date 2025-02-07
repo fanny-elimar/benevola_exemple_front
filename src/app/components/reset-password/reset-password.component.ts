@@ -15,6 +15,8 @@ export class ResetPasswordComponent {
   };
   user?: User;
   message = '';
+  isResetPasswordFailed = false;
+  errorMessage = '';
 
   constructor(private route: ActivatedRoute, private router: Router, private authService: AuthService) {
     this.token = this.route.snapshot.paramMap.get('token')!;
@@ -37,10 +39,13 @@ export class ResetPasswordComponent {
 this.authService.resetPassword(this.token, this.form.newPassword).subscribe({
   next: response => {
     console.log('Mot de passe réinitialisé');
+    this.isResetPasswordFailed = false;
     this.message = 'Le mot de passe a bien été mis à jour.'
   },
   error: error => {
     console.error('Erreur', error);
+    this.errorMessage = error.error.message;
+    this.isResetPasswordFailed = true;
   }
 });
   }
