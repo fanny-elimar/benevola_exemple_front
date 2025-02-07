@@ -35,11 +35,12 @@ export class LoginComponent  implements OnInit {
       next: data => {
         console.log(data)
         if (data) {
-          this.storageService.saveUser(data);
+        this.storageService.saveUser(data);
         this.isLoginFailed = false;
         this.isLoggedIn = true,
         this.roles = this.storageService.getUser().roles;
         this.authService.setLoginStatus(true);
+        localStorage.setItem('authToken', data.token);
         this.router.navigate(['/creneaux']);
         }
         
