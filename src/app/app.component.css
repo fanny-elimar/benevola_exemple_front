@@ -1,9 +1,13 @@
 .bg-navbar {
-    background-color: cornsilk;
+    background-color: white;
 }
 
 .btn-lco-primary {
-    background-color: cornsilk;
+    background-color: black;
+}
+
+a:hover {
+    text-decoration: underline;
 }
 
 .btn-lco-warning {

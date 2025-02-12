@@ -14,6 +14,7 @@ import { PrintCreneauxComponent } from './components/print-creneaux/print-crenea
 import { PrintLayoutComponent } from './components/print-layout/print-layout.component';
 import { PrintCreneauxSansInfoComponent } from './components/print-creneaux-sans-info/print-creneaux-sans-info.component';
 import { NoticeComponent } from './components/notice/notice.component';
+import { LogoutComponent } from './components/logout/logout.component';
 
 const routes: Routes = [
   { path: '', redirectTo: 'creneaux', pathMatch: 'full' },
@@ -25,6 +26,7 @@ const routes: Routes = [
   { path: 'profile', component: ProfileComponent },
   { path: 'register', component: RegisterComponent },
   { path: 'login', component: LoginComponent },
+  { path: 'logout', component: LogoutComponent},
   { path: 'users', component: UserComponent },
   { path: 'profile/update', component: UserDetailsComponent },
   { path: 'reset-password/:token', component: ResetPasswordComponent },

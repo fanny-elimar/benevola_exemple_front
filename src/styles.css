@@ -1,13 +1,17 @@
 .btn-lco-primary {
-    background-color: cornsilk;
-    border: solid 1px rgb(220, 205, 145);
+    background-color: #FFC107;
+    border: solid 0px rgb(220, 205, 145);
 }
 
 .btn-lco-primary:hover {
-    background-color: rgb(220, 205, 145);
+    background-color: #FFC107A6;
 }
 
 .btn-lco-warning {
+    background-color: #FF0745;
+}
+
+.btn-lco-warning:hover {
     background-color: lightpink;
 }
 

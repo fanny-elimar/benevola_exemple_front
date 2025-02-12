@@ -20,6 +20,7 @@ import { PrintLayoutComponent } from './components/print-layout/print-layout.com
 import { PrintCreneauxComponent } from './components/print-creneaux/print-creneaux.component';
 import { PrintCreneauxSansInfoComponent } from './components/print-creneaux-sans-info/print-creneaux-sans-info.component';
 import { NoticeComponent } from './components/notice/notice.component';
+import { LogoutComponent } from './components/logout/logout.component';
 
 @NgModule({
   declarations: [
@@ -37,7 +38,8 @@ import { NoticeComponent } from './components/notice/notice.component';
     PrintLayoutComponent,
     PrintCreneauxComponent,
     PrintCreneauxSansInfoComponent,
-    NoticeComponent
+    NoticeComponent,
+    LogoutComponent
   ],
   imports: [
     BrowserModule,

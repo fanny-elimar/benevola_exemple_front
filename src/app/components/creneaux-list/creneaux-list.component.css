@@ -11,8 +11,8 @@
 }
 
 .active {
-    background-color: cornsilk;
-    color:brown;
+    background-color: #FFC107;
+    color:rgb(43, 41, 11);
     border: 0;
 }
 

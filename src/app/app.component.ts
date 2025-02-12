@@ -11,6 +11,8 @@ import { PrintService } from './services/print.service';
 })
 export class AppComponent implements OnInit {
   title = 'angular';
+  adressemail= 'secretariat.lco@gmail.com';
+  SYMBOLE = '@';
 
   private roles: string[] = [];
   isLoggedIn = false;
@@ -44,18 +46,23 @@ export class AppComponent implements OnInit {
     }
   }
 
-  logout(): void {
+  /*
+  logout(event: Event): void {
+    event.preventDefault();
     this.storageService.clean();
     this.authService.setLoginStatus(false);
-    this.router.navigate(['/']);
+    this.isLoggedIn = false;
     this.authService.logout().subscribe({
       next: res => {
         console.log(res);
-
+        this.router.navigate(['/']).then(() => {
+          window.location.reload(); // Recharge la page d'accueil (comme une "réinitialisation")
+        });
       },
       error: e => {
         console.log(e);
       }
     })
   }
+    */
 }
