@@ -42,4 +42,32 @@ form {
         height: 50px; /* Ajuste la hauteur sur petit écran */
     }
   }
+
+  .error-message {
+    color: rgb(207, 35, 35);
+    font-size: small;
+  }
   
+  .confidentialite {
+    text-decoration: none;
+    color: grey;
+  }
+
+  .confidentialite:hover {
+    text-decoration: underline;
+    color: grey;
+  }
+
+  .confidentialite-checkbox {
+    margin-right: 8px; /* Un petit espacement à droite de la case à cocher */
+    width: 16px;
+    height: 16px;
+  }
+
+  .acceptance-text {
+    font-size: 14px;
+    color: #333;
+    display: flex;
+    align-items: start;
+
+  }

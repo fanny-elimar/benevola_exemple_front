@@ -20,6 +20,7 @@ export class RegisterComponent implements OnInit{
   isSignUpFailed = false;
   errorMessage = '';
   isLoggedIn = false;
+  acceptPrivacyPolicy = false;
 
   constructor(private authService: AuthService, private storageService:StorageService) { }
 

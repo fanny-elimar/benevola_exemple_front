@@ -15,6 +15,7 @@ import { PrintLayoutComponent } from './components/print-layout/print-layout.com
 import { PrintCreneauxSansInfoComponent } from './components/print-creneaux-sans-info/print-creneaux-sans-info.component';
 import { NoticeComponent } from './components/notice/notice.component';
 import { LogoutComponent } from './components/logout/logout.component';
+import { PrivacePolicyComponent } from './components/privace-policy/privace-policy.component';
 
 const routes: Routes = [
   { path: '', redirectTo: 'creneaux', pathMatch: 'full' },
@@ -23,6 +24,7 @@ const routes: Routes = [
   ] },
   { path: 'creneau/:id', component: CreneauDetailsComponent },
   { path: 'creneaux/add', component: CreneauAddComponent },
+  { path: 'confidentialite', component: PrivacePolicyComponent},
   { path: 'profile', component: ProfileComponent },
   { path: 'register', component: RegisterComponent },
   { path: 'login', component: LoginComponent },

@@ -146,6 +146,15 @@
           }
         </div>
         <div class="form-group">
+          <label class="acceptance-text mt-1">
+            <input type="checkbox" class="confidentialite-checkbox" name="acceptPrivacyPolicy" [(ngModel)]="acceptPrivacyPolicy" #acceptPrivacyPolicyRef="ngModel" required /> 
+            <p>En créant votre compte, vous acceptez notre  <a routerLink="/confidentialite" target="_blank" class="confidentialite"> politique de confidentialité</a>.</p>
+          </label>
+          <div *ngIf="acceptPrivacyPolicyRef.invalid && f.submitted" class="error-message">
+            Vous devez accepter la politique de confidentialité pour continuer.
+          </div>
+        </div>
+        <div class="form-group">
           <button class="btn btn-lco-primary btn-block mt-3">Créer le compte</button>
         </div>
   
