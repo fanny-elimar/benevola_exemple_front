@@ -14,8 +14,20 @@ a:hover {
     background-color: lightpink;
 }
 
-a.confidentialite  {
+.link-lco {
+    color: white;
+    text-decoration: none;
+}
+
+.link-lco:hover {
+    color: white;
+    text-decoration: underline;
+}
+
+a.footer-link-grey  {
     color:gray;
     text-decoration: none;
 }
+
+
 

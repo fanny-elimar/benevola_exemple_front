@@ -92,6 +92,13 @@
     <p>{{activeUser.fname | titlecase}} {{activeUser.lname | titlecase}}</p>
     <p>{{activeUser.phone}}</p>
     <p>{{activeUser.email}}</p>
+    <button
+          type="submit"
+          class="btn  btn-lco-primary btn-sm me-3 mt-3" 
+          (click)="deleteUser()"
+        >
+          Supprimer
+        </button>
   </div>
   } @else {
       <div *ngIf="!user['id']">

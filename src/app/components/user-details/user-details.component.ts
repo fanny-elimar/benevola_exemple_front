@@ -93,4 +93,21 @@ user: User = {
   }
       
     }
+
+    
+  deleteUser(): void {
+    const confirmation = window.confirm('Êtes-vous sûr de vouloir supprimer cet utilisateur ?');
+    if (confirmation) {
+    this.userService.delete(this.activeUser.id)
+      .subscribe({
+        next: (res) => {
+          console.log(res);
+          window.location.reload();
+        },
+        error: (e) => console.error(e)
+      });
+    } else {
+      console.log('La suppression a été annulée.')
+    }
+  }
   }

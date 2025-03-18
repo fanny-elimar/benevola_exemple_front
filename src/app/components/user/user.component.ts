@@ -54,5 +54,6 @@ export class UserComponent implements OnInit{
     console.log(this.isActiveUserEmpty)
     console.log(this.activeUser)
   }
+
 }
 

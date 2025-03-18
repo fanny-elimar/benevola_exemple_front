@@ -27,6 +27,10 @@ export class UserService {
   get(id: any): Observable<User> {
     return this.http.get(`${baseUrl}/auth/${id}`, httpOptions);
   }
+
+  delete(id: any): Observable<User> {
+    return this.http.delete(`${baseUrl}/auth/${id}`, httpOptions);
+  }
   /*
   create(data: any): Observable<any> {
     return this.http.post(baseUrl, data);
