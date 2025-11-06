@@ -1,7 +1,7 @@
 
 
 .lco-warning {
-    color: lightpink;
+    color: white;
     background-color: crimson;
     padding: 3px;
     padding-left: 5px;
@@ -11,7 +11,7 @@
 }
 
 .active {
-    background-color: #FFC107;
+    background-color: #c8cacb;
     color:rgb(43, 41, 11);
     border: 0;
 }

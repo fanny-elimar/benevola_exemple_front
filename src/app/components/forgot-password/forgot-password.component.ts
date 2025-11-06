@@ -38,7 +38,7 @@ export class ForgotPasswordComponent implements OnInit {
 this.authService.sendMail(email).subscribe({
   next: response => {
     console.log('Email envoyé');
-    this.message = 'Un email avec un lien pour réinitialiser votre mot de passe vous a été envoyé. Veuillez consulter votre boîte mail.';
+    this.message = 'Un email avec un lien pour réinitialiser votre mot de passe vous a été envoyé. Veuillez consulter votre boîte mail. Le mail peut prendre quelques minutes à arriver ou atterrir dans les spams...';
   },
   error: (e) =>console.error(e)
 })

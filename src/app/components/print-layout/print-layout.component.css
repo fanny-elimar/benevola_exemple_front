@@ -1,4 +1,4 @@
-.header, .header-space, .footer, .footer-space { height: 100px; }
+.header, .header-space, .footer, .footer-space { height: 60px; }
 .header { position: fixed; top: 0; }
 .footer { position: fixed; bottom: 0; }
 @media screen {

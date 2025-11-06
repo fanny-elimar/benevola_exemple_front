@@ -6,8 +6,13 @@
     background-color: black;
 }
 
+a{
+    transition: all ease 0.5s;
+    color: #004aad;
+}
 a:hover {
-    text-decoration: underline;
+    transform: scale(1.04);
+     color: orange;
 }
 
 .btn-lco-warning {
@@ -27,6 +32,11 @@ a:hover {
 a.footer-link-grey  {
     color:gray;
     text-decoration: none;
+}
+
+.active-link {
+  color: orange;
+  font-weight: bold;
 }
 
 

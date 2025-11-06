@@ -22,6 +22,16 @@ export class RegisterComponent implements OnInit{
   isLoggedIn = false;
   acceptPrivacyPolicy = false;
 
+passwordComplexity(password: string): boolean {
+  const regex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*()_+=[\]{};':"\\|,.<>/?]).{8,}$/;
+  return regex.test(password);
+}
+
+isPasswordInvalid(passwordErrors: any, password: string): boolean {
+    // true si le mot de passe est invalide
+    return !!passwordErrors || !this.passwordComplexity(password);
+  }
+
   constructor(private authService: AuthService, private storageService:StorageService) { }
 
   ngOnInit(): void {

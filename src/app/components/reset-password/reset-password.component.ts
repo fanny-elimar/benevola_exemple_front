@@ -6,7 +6,7 @@ import { User } from '../../models/user.model';
 @Component({
   selector: 'app-reset-password',
   templateUrl: './reset-password.component.html',
-  styleUrls: ['./reset-password.component.css']
+  styleUrls: ['./reset-password.component.css', '../../../styles.css']
 })
 export class ResetPasswordComponent {
   token: string='';
@@ -17,6 +17,16 @@ export class ResetPasswordComponent {
   message = '';
   isResetPasswordFailed = false;
   errorMessage = '';
+
+  passwordComplexity(password: string): boolean {
+  const regex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*()_+=[\]{};':"\\|,.<>/?]).{8,}$/;
+  return regex.test(password);
+}
+
+isPasswordInvalid(passwordErrors: any, password: string): boolean {
+    // true si le mot de passe est invalide
+    return !!passwordErrors || !this.passwordComplexity(password);
+  }
 
   constructor(private route: ActivatedRoute, private router: Router, private authService: AuthService) {
     this.token = this.route.snapshot.paramMap.get('token')!;

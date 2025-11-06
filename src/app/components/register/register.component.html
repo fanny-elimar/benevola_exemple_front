@@ -2,7 +2,7 @@
   <p>Vous êtes déjà connecté.</p>
   <a href="/" class="btn  btn-lco-primary btn-sm mt-3">Retour à l'accueil</a>
 } @else {
-  <div class="col-md-12">
+  <div class="col-md-12 g">
     <div class="">
       <!--<img
         id="profile-img"
@@ -114,16 +114,38 @@
           @if (email.errors && f.submitted) {
           <div class="invalid-feedback">
             @if (email.errors['required']) {
-            <div>Email is required</div>
+            <div>L'email est requis.</div>
             }
             @if (email.errors['email']) {
-            <div>Email must be a valid email address</div>
+            <div>Veuillez entrer un email valide</div>
             }
           </div>
           }
         </div>
+
         <div class="form-group">
-          <label for="password">Password</label>
+          <label for="confirmEmail">Confirmer l’adresse e-mail</label>
+          <input
+            type="email"
+            class="form-control"
+            name="confirmEmail"
+            [(ngModel)]="form.confirmEmail"
+            required
+            [ngClass]="{
+              'is-invalid':
+                  f.submitted && form.confirmEmail !== form.email
+              }"
+              (paste)="$event.preventDefault()"
+            />
+            @if (f.submitted && form.confirmEmail !== form.email) {
+              <div class="invalid-feedback d-block">
+                Les adresses e-mail ne correspondent pas
+              </div>
+            }
+          </div>
+
+        <div class="form-group">
+          <label for="password">Mot de passe</label>
           <input
             type="password"
             class="form-control"
@@ -132,16 +154,28 @@
             required
             minlength="8"
             #password="ngModel"
-            [ngClass]="{ 'is-invalid': f.submitted && password.errors }"
-          />
-          @if (password.errors && f.submitted) {
-          <div class="invalid-feedback">
-            @if (password.errors['required']) {
-            <div>Password is required</div>
-            }
-            @if (password.errors['minlength']) {
-            <div>Password must be at least 8 characters</div>
-            }
+            [ngClass]="{ 'is-invalid': f.submitted && isPasswordInvalid(password.errors, form.password) }"
+  />
+
+  @if (f.submitted && isPasswordInvalid(password.errors, form.password)) {
+    <div class="invalid-feedback">
+      @if (password.errors?.['required']) {
+        <div>Le mot de passe est requis</div>
+      }
+      @if (password.errors?.['minlength']) {
+        <div>Le mot de passe doit contenir au moins 8 caractères.</div>
+      }
+      @if (!passwordComplexity(form.password)) {
+        <div>
+          Le mot de passe doit contenir au moins:
+          <ul class="mb-0">
+            <li>Une majuscule</li>
+            <li>Une minuscule</li>
+            <li>Un nombre</li>
+            <li>Un caractère spécial</li>
+          </ul>
+        </div>
+      }
           </div>
           }
         </div>
@@ -155,7 +189,7 @@
           </div>
         </div>
         <div class="form-group">
-          <button class="btn btn-lco-primary btn-block mt-3">Créer le compte</button>
+          <button class="btn btn-lco-primary btn-block my-3">Créer le compte</button>
         </div>
   
         @if (f.submitted && isSignUpFailed) {

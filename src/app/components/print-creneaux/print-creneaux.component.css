@@ -1,2 +1,5 @@
 .creneau { page-break-after: always; }
 .creneau:last-child { page-break-after: avoid; }
+li {
+    list-style-type: none;
+}

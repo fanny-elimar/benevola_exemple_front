@@ -6,8 +6,8 @@
       <div *ngIf="creneau.users && creneau.users.length > 0">
         <h4>Utilisateurs inscrits :</h4>
         <ul>
-          <li *ngFor="let user of creneau.users">
-            {{ user['fname'] | titlecase}} {{ user['lname'] | titlecase}} | {{ user['email'] }} | {{ user['phone'] }}
+          <li *ngFor="let user of creneau.users; let i = index">
+            {{ i + 1 }}. {{ user['fname'] | titlecase}} {{ user['lname'] | titlecase}} | {{ user['email'] }} | {{ user['phone'] }}
           </li>
         </ul>
       </div>

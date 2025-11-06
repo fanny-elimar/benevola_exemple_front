@@ -3,7 +3,7 @@
   <body style="min-height: 90vh;" class="d-flex">
 <div class="container flex-grow-1">
   <nav class="navbar navbar-expand-lg navbar-light bg-navbar d-flex">
-    <img src="../assets/logo/LCO complet couleur.png" class="navbar-brand" style="width: 20%;">
+    <img src="../assets/logo/logo_demo_004aad_noBackground.png" class="navbar-brand" style="width: 10%;">
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
     </button>
@@ -11,30 +11,30 @@
     <div class="collapse navbar-collapse pe-3 justify-content-center align-self-end" id="navbarSupportedContent">
       <div class="navbar-nav">
         <li class="nav-item ms-auto me-lg-auto">
-          <a routerLink="creneaux" class="nav-link mx-lg-3">Voir les créneaux</a>
+          <a routerLink="creneaux" class="nav-link mx-lg-3" routerLinkActive="active-link" (click)="closeNavbar()">Voir les créneaux</a>
         </li>
         
         @if (!isLoggedIn) {
           <ul class="navbar-nav ms-auto">
             <li class="nav-item">
-              <a href="/register" class="nav-link" routerLink="register">Créer un compte</a>
+              <a href="/register" class="nav-link" routerLink="register" routerLinkActive="active-link" (click)="closeNavbar()">Créer un compte</a>
             </li>
             <li class="nav-item">
-              <a href="/login" class="nav-link" routerLink="login">Se connecter</a>
+              <a href="/login" class="nav-link" routerLink="login" routerLinkActive="active-link" (click)="closeNavbar()">Se connecter</a>
             </li>
           </ul>
         } @else if (isLoggedIn) {
           @if (hasAdminRole) {
             <li class="nav-item ms-auto">
-              <a routerLink="users" class="nav-link">Voir les utilisateurs</a>
+              <a routerLink="users" class="nav-link" routerLinkActive="active-link" (click)="closeNavbar()">Voir les utilisateurs</a>
             </li>
           }
         <ul class="navbar-nav ms-auto">
           <li class="nav-item">
-            <a href="/profile" class="nav-link" routerLink="profile">Mon compte</a>
+            <a href="/profile" class="nav-link" routerLink="profile" routerLinkActive="active-link" (click)="closeNavbar()">Mon compte</a>
           </li>
           <li class="nav-item">
-            <a class="nav-link"  href="/logout" routerLink="logout">Se déconnecter</a>
+            <a class="nav-link"  href="/logout" routerLink="logout" routerLinkActive="active-link" (click)="closeNavbar()">Se déconnecter</a>
           </li>
         </ul>
       }
@@ -50,12 +50,12 @@
 </body>
 </div>
 <footer class="footer bg-black text-white py-3 mt-auto">	
-			<p class="font-bold text-center"><a class="link-lco" href="https://lcoberschaeffolsheim.fr/">Loisirs et culture Oberschaeffolsheim</a></p>
+			<p class="font-bold text-center"><a class="link-lco" href="https://apyggo.com/">Nom de l'association</a></p>
 			<p class="font-bold text-center">{{ SYMBOLE }} : {{ adressemail }} </p>
 			<div class="text-center d-flex justify-content-around" style="color: gray;">
         <div >
-          <p class="mb-1">© 2025 - Loisirs et culture Oberschaeffolsheim	</p>
-          <p>Développé par <a class="footer-link-grey" href="https://fanny-elimar.github.io/my_portfolio/">F.Thenault</a>. Hébergé par <a class="footer-link-grey" href="https://app.netlify.com/">Netlify</a>.</p>
+          <p class="mb-1">© {{year|date:'yyyy'}} - Nom de l'association	</p>
+          <p>Développé par <a class="footer-link-grey" href="https://apyggo.com">Apyggo</a>. Hébergé par <a class="footer-link-grey" href="https://app.netlify.com/">Netlify</a>.</p>
         </div>	
         <a routerLink="confidentialite" class="footer-link-grey">Politique de confidentialié</a>
       </div>

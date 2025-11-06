@@ -6,5 +6,5 @@ import { Component } from '@angular/core';
   styleUrl: './privace-policy.component.css'
 })
 export class PrivacePolicyComponent {
-  adressemail= 'secretariat.lco@gmail.com';
+  adressemail= 'association@mail.com';
 }

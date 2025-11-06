@@ -33,7 +33,7 @@
             <div class="d-flex justify-content-between">
               {{ creneau.categorie | titlecase }}
               @if (creneau.isInscribed) {
-                <button class="btn btn-sm btn-lco-warning" (click)="removeInscription(loggedInUser.id, creneau.id)">Se désinscrire</button>
+                <button class="btn btn-sm btn-lco-secondary" (click)="removeInscription(loggedInUser.id, creneau.id)">Se désinscrire</button>
                 } @else {
                   @if (creneau.nb_de_places_restantes === 0) {
                     <p class="lco-warning">Complet</p>

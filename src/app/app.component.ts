@@ -3,6 +3,7 @@ import { AuthService } from './services/auth.service';
 import { StorageService } from './services/storage.service';
 import { Router } from '@angular/router';
 import { PrintService } from './services/print.service';
+declare var bootstrap: any; // pour accéder à Bootstrap Collapse
 
 @Component({
   selector: 'app-root',
@@ -11,8 +12,9 @@ import { PrintService } from './services/print.service';
 })
 export class AppComponent implements OnInit {
   title = 'angular';
-  adressemail= 'secretariat.lco@gmail.com';
+  adressemail= 'mail@association.fr';
   SYMBOLE = '@';
+  year = new Date();
 
   private roles: string[] = [];
   isLoggedIn = false;
@@ -43,6 +45,14 @@ export class AppComponent implements OnInit {
       this.email = user.email;
       this.fname = user.fname;
       this.lname = user.lname;
+    }
+  }
+
+    closeNavbar() {
+    const navbarCollapse = document.querySelector('.navbar-collapse');
+    const bsCollapse = bootstrap.Collapse.getInstance(navbarCollapse);
+    if (bsCollapse) {
+      bsCollapse.hide();
     }
   }
 
