@@ -9,7 +9,7 @@
           [class.active]="i == currentIndex"
           (click)="setActiveUser(user, i)"
         >
-          {{ user.fname }} - {{ user.lname }}     
+          {{ user.fname | titlecase}} - {{ user.lname | titlecase}}     
         </li>
       </ul>
     </div>

@@ -1,4 +1,4 @@
 export const environment = {
     production: true,
-    apiUrl: 'https://mighty-woodland-68781-d18fd78285bc.herokuapp.com/'
+    apiUrl: 'https://benevola-exemple-427d1c3cf14d.herokuapp.com/'
 };
